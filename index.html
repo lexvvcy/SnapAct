@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models</title>
+  <meta name="description" content="SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models">
+  <meta property="og:title" content="SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models">
+  <meta property="og:description" content="SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models">
+  <link rel="canonical" href="https://lexvvcy.github.io/SnapAct/">
+  <meta property="og:url" content="https://lexvvcy.github.io/SnapAct/">
+  <meta property="og:image" content="https://lexvvcy.github.io/SnapAct/static/images/teaser.webp">
+  <link rel="icon" href="static/images/icon.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600;700&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="static/js/index.js" defer></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero has-text-centered">
+      <div class="hero-body"><div class="container is-max-desktop">
+        <h1 class="title is-1 publication-title"><span class="wordmark"><img src="static/images/logo.webp" width="90" height="90" alt="">SnapAct:</span>
+          <span class="paper-title">Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models</span></h1>
+        <div class="authors publication-authors is-size-5">
+          <div class="author-row">
+            <span>Lufang Chiang<sup>1*</sup></span>
+            <span>Yu-Cheng Lin<sup>1*</sup></span>
+            <span>Kang-Shuo Li<sup>1*</sup></span>
+          </div>
+          <div class="author-row">
+            <span><a href="https://jasper0314-huang.github.io/">Chi-Pin Huang</a><sup>2</sup></span>
+            <span><a href="https://fuenyang1127.github.io/">Fu-En Yang</a><sup>2</sup></span>
+            <span><a href="https://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang</a><sup>2</sup></span>
+          </div>
+        </div>
+        <p class="affiliations publication-authors is-size-5"><span><sup>1</sup> National Taiwan University</span><span><sup>2</sup> NVIDIA</span></p>
+        <p class="contribution"><sup>*</sup>Equal contribution</p>
+        <div class="logos">
+          <img src="static/images/ntu_logo1.png" alt="National Taiwan University">
+          <img src="static/images/nvidia_logo.png" alt="NVIDIA">
+        </div>
+        <div class="resources">
+          <!-- Replace these project-page links when the arXiv abstract and PDF are available. -->
+          <a class="button is-dark is-rounded" href="https://lexvvcy.github.io/SnapAct/"><span class="icon"><img src="static/images/arxiv.svg" alt=""></span><span>arXiv</span></a>
+          <a class="button is-dark is-rounded" href="https://lexvvcy.github.io/SnapAct/"><span class="icon"><img src="static/images/file-pdf.svg" alt=""></span><span>Paper</span></a>
+        </div>
+      </div></div>
+    </header>
+    <section class="hero teaser" aria-label="Overview"><div class="container is-max-desktop">
+      <figure class="hero-body">
+        <a href="static/images/teaser.webp"><img src="static/images/teaser.webp" width="2000" height="1168" alt="Overview of SnapAct pairing visual anchors with action summary tokens for lightweight, informative, and retrievable memory."></a>
+        <figcaption class="subtitle">We introduce <strong>SnapAct</strong>, an efficient visual-action memory framework for long-horizon Vision-Language-Action (VLA) models. By pairing <strong>visual anchors</strong> at each policy call with self-supervised <strong>action summary tokens</strong>, SnapAct remembers what the robot saw and did with up to 12.8× less computation and 49× less storage than state-of-the-art memories.</figcaption>
+      </figure></div>
+    </section>
+    <section class="section hero is-light" id="abstract"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-four-fifths">
+      <h2 class="title is-3">Abstract</h2>
+      <div class="content">
+        <p>Long-horizon memory-dependent manipulation requires Vision-Language-Action (VLA) models to remember past observations and executed actions. While existing methods attach a memory module to maintain visual history, adding more frames to their memory state increases computation and storage overhead without necessarily improving performance, and visual history alone does not record what the robot has done. In this paper, we propose SnapAct, an efficient VLA memory framework that achieves a lightweight and informative memory via visual-action tokens. SnapAct takes a snapshot as a visual anchor at each policy call, and trains a self-supervised action module to summarize the actions executed between these anchors into a token through reconstruction. These visual-action tokens enable memory-enhanced policy learning, turning the VLA into a history-aware policy conditioned on what it saw and did before. Extensive experiments on two long-horizon memory benchmarks demonstrate that SnapAct achieves strong performance with up to 12.8× less computation and 49× less storage than state-of-the-art memories. Its memory further helps the policy imitate demonstrated motions in an action-native manner, while each action token can be decoded back into robot actions, keeping every past moment retrievable.</p>
+      </div>
+    </div></div></div></section>
+    <section class="hero is-small" id="method"><div class="container is-max-desktop"><div class="hero-body">
+      <h2 class="title is-3">Method</h2>
+      <figure>
+        <a href="static/images/main_figure.webp"><img loading="lazy" src="static/images/main_figure.webp" alt="Overview of the SnapAct framework with visual anchors, self-supervised action encoder and decoder, and visual-action cross-attention in the Action Expert."></a>
+        <figcaption><strong>Overview of SnapAct.</strong> Given the current observation \( o_T \) and the past executed action chunk \( a_{T-H:T} \), SnapAct maintains a memory \( \mathcal{M}_T \) of the interaction history in an efficient form. By taking snapshots as visual anchors and summarizing the action chunk as a token via self-supervised learning, SnapAct guides action generation via visual-action cross-attention in the Action Expert \( \pi_\phi \). Memory-Enhanced Policy Learning trains the Action Encoder \( \mathcal{E}_\psi \) and Decoder \( \mathcal{D}_\psi \) with \( \mathcal{L}_{\text{rec}} \) to summarize what the robot did between visual anchors, and jointly optimizes the memory attention and Action Expert with \( \mathcal{L}_{\text{flow}} \), while keeping the pretrained VLM \( \mathcal{F}_\theta \) frozen without introducing any additional large model.</figcaption>
+      </figure>
+    </div></div></section>
+    <section class="hero is-small" id="results"><div class="hero-body"><div class="container">
+      <h2 class="title is-3">Experiment Results</h2>
+      <article><h3 class="title is-4">Object State Tracking on LIBERO-Mem</h3>
+        <p>Quantitative comparison of memory modules on LIBERO-Mem (success rate in %). SnapAct achieves the highest average success rate of <strong>44.0%</strong>, outperforming the strongest baseline FrameSamp by 5.5% and surpassing HAMLET across all four Repeat tasks, suggesting that action summary tokens count repeated manipulations more reliably than visual history alone.</p>
+        <div class="table-scroll" role="region" aria-label="LIBERO-Mem success rates, scroll horizontally for all tasks" tabindex="0">
+          <a class="paper-table" href="static/images/libero-mem-table.png" aria-label="Open full-size LIBERO-Mem results table"><img src="static/images/libero-mem-table.png" width="1965" height="376" alt=""></a>
+          <table class="is-sr-only" aria-label="LIBERO-Mem success rates in percent">
+            <thead><tr><th scope="col" rowspan="2">Method</th><th colspan="2" scope="colgroup">Single</th><th colspan="4" scope="colgroup">Repeat</th><th colspan="2" scope="colgroup">Rearrange</th><th colspan="2" scope="colgroup">Occluded</th><th scope="col" rowspan="2">Avg.</th></tr>
+            <tr><th scope="col">Bowl</th><th scope="col">Bottle</th><th scope="col">Bowl ×3</th><th scope="col">Bottle ×3</th><th scope="col">Bowl ×5</th><th scope="col">Bowl ×7</th><th scope="col">Swap</th><th scope="col">Rotate</th><th scope="col">Filled basket</th><th scope="col">Empty basket</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SmolVLA</th><td>28.3</td><td>23.3</td><td>6.7</td><td>10.0</td><td>8.3</td><td>5.0</td><td>0.0</td><td>0.0</td><td>78.3</td><td>66.7</td><td>22.7</td></tr>
+              <tr><th scope="row">+ CAMP</th><td>38.3</td><td>13.3</td><td>50.0</td><td>15.0</td><td>15.0</td><td>5.0</td><td>1.7</td><td>0.0</td><td>86.7</td><td>73.3</td><td>29.8</td></tr>
+              <tr><th scope="row">+ HAMLET</th><td>68.3</td><td>28.3</td><td>40.0</td><td>18.3</td><td>18.3</td><td>28.3</td><td>1.7</td><td>0.0</td><td>71.7</td><td>76.7</td><td>35.2</td></tr>
+              <tr><th scope="row">+ FrameSamp</th><td>51.7</td><td>13.3</td><td>75.0</td><td>13.3</td><td>23.3</td><td>33.3</td><td>0.0</td><td>1.7</td><td>86.7</td><td>86.7</td><td>38.5</td></tr>
+              <tr><th scope="row">+ SnapAct</th><td>65.0</td><td>30.0</td><td>66.7</td><td>28.3</td><td>38.3</td><td>41.7</td><td>1.7</td><td>0.0</td><td>93.3</td><td>75.0</td><td>44.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <article><h3 class="title is-4">General Embodied Memory on RoboMME</h3>
+        <p>Quantitative comparison of memory modules across all sixteen tasks (T1–T16) on RoboMME (success rate in %). SnapAct achieves the highest average success rate of <strong>18.8%</strong>, compared to 5.5% for SmolVLA and 13.0% for FrameSamp. This 5.8% lead stems mainly from the Imitation tasks (35.5% vs. 16.0%), with the largest gap on RouteStick (T16), where SnapAct reaches <strong>64.0%</strong> while no baseline exceeds 20.0%, highlighting the effectiveness of visual-action token memory.</p>
+        <div class="table-scroll" role="region" aria-label="RoboMME success rates, scroll horizontally for all tasks" tabindex="0">
+          <a class="paper-table" href="static/images/robomme-table.png" aria-label="Open full-size RoboMME results table"><img src="static/images/robomme-table.png" width="1965" height="381" alt=""></a>
+          <table class="is-sr-only" aria-label="RoboMME success rates in percent">
+            <thead><tr><th scope="col" rowspan="2">Method</th><th colspan="4" scope="colgroup">Counting</th><th colspan="4" scope="colgroup">Permanence</th><th colspan="4" scope="colgroup">Reference</th><th colspan="4" scope="colgroup">Imitation</th><th scope="col" rowspan="2">Avg.</th></tr>
+            <tr><th scope="col">T1</th><th scope="col">T2</th><th scope="col">T3</th><th scope="col">T4</th><th scope="col">T5</th><th scope="col">T6</th><th scope="col">T7</th><th scope="col">T8</th><th scope="col">T9</th><th scope="col">T10</th><th scope="col">T11</th><th scope="col">T12</th><th scope="col">T13</th><th scope="col">T14</th><th scope="col">T15</th><th scope="col">T16</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">SmolVLA</th><td>4.0</td><td>6.0</td><td>4.0</td><td>2.0</td><td>2.0</td><td>14.0</td><td>14.0</td><td>2.0</td><td>4.0</td><td>0.0</td><td>14.0</td><td>18.0</td><td>2.0</td><td>0.0</td><td>2.0</td><td>0.0</td><td>5.5</td></tr>
+              <tr><th scope="row">+ CAMP</th><td>4.0</td><td>2.0</td><td>0.0</td><td>6.0</td><td>4.0</td><td>10.0</td><td>8.0</td><td>12.0</td><td>10.0</td><td>2.0</td><td>6.0</td><td>16.0</td><td>10.0</td><td>0.0</td><td>4.0</td><td>6.0</td><td>6.3</td></tr>
+              <tr><th scope="row">+ HAMLET</th><td>4.0</td><td>14.0</td><td>2.0</td><td>10.0</td><td>8.0</td><td>8.0</td><td>8.0</td><td>2.0</td><td>6.0</td><td>0.0</td><td>16.0</td><td>12.0</td><td>24.0</td><td>0.0</td><td>4.0</td><td>6.0</td><td>7.8</td></tr>
+              <tr><th scope="row">+ FrameSamp</th><td>0.0</td><td>16.0</td><td>2.0</td><td>18.0</td><td>12.0</td><td>10.0</td><td>10.0</td><td>4.0</td><td>12.0</td><td>18.0</td><td>26.0</td><td>16.0</td><td>18.0</td><td>10.0</td><td>16.0</td><td>20.0</td><td>13.0</td></tr>
+              <tr><th scope="row">+ SnapAct</th><td>4.0</td><td>4.0</td><td>0.0</td><td>20.0</td><td>14.0</td><td>16.0</td><td>10.0</td><td>2.0</td><td>8.0</td><td>14.0</td><td>44.0</td><td>22.0</td><td>32.0</td><td>38.0</td><td>8.0</td><td>64.0</td><td>18.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+      <article><h3 class="title is-4">Memory Efficiency</h3>
+        <figure class="result-figure"><a href="static/images/efficiency.webp"><img loading="lazy" src="static/images/efficiency.webp" alt="Efficiency comparison of memory modules on LIBERO-Mem across inference compute, memory storage, and per-step latency."></a>
+          <figcaption>Efficiency comparison of memory modules on LIBERO-Mem across inference computation, memory storage, and per-step latency, where bubble size indicates memory parameters. Compared to FrameSamp, SnapAct attains the highest success rate (<strong>44.0%</strong>) with <strong>12.8× less computation</strong> (17.9 vs. 228.7 GFLOPs/step), <strong>49× less storage</strong> (410 vs. 20,000 KB), and nearly half the latency, staying close to the base policy.</figcaption>
+        </figure>
+      </article>
+    </div></div></section>
+    <section class="hero is-small" id="visualization"><div class="hero-body"><div class="container">
+      <h2 class="title is-3">Visualization</h2>
+      <article><h3 class="title is-4">Imitating Demonstrated Motions</h3>
+        <p>Qualitative rollout comparisons on RoboMME Imitation. In each panel, the demonstration is shown at the top, and the rollouts of the Base model (SmolVLA), FrameSamp, and SnapAct are shown below, where green indicates successful rollouts and red denotes failed ones.</p>
+        <div class="gallery" aria-label="Imitation rollout examples">
+          <figure><a href="static/images/imitation.webp"><img src="static/images/imitation.webp" loading="lazy" alt="Qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
+            <figcaption><strong>InsertPeg and RouteStick.</strong> On (a) InsertPeg, the Base model and FrameSamp grasp the peg by the wrong end, whereas SnapAct grasps the same end as the demonstration and completes the insertion. On (b) RouteStick, both baselines take the wrong path around the sticks, whereas SnapAct captures information from both demonstrated and executed actions via action tokens to follow the demonstrated trajectory.</figcaption></figure>
+          <figure><a href="static/images/supp_imitation.webp"><img src="static/images/supp_imitation.webp" loading="lazy" alt="Additional qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
+            <figcaption><strong>Additional Rollouts on InsertPeg and RouteStick.</strong> On (a) InsertPeg, the Base model grasps the wrong peg and FrameSamp fails to complete the insertion; on (b) RouteStick, both baselines deviate from the demonstrated path. In contrast, SnapAct follows the demonstrated trajectory and completes both tasks, highlighting the effectiveness of its action-native memory in preserving demonstrated actions.</figcaption></figure>
+        </div>
+      </article>
+      <article><h3 class="title is-4">Decoding and Retrieving Action Tokens</h3>
+        <p>Visualization of action token decodability and memory cross-attention in SnapAct. Decoding each action token via \( \mathcal{D}_\psi \) reconstructs the executed or demonstrated trajectory, while attention maps show how the Action Expert retrieves specific past moments from memory.</p>
+        <div class="gallery" aria-label="Action decoding and attention examples">
+          <figure><a href="static/images/action_tokens_attention.webp"><img loading="lazy" src="static/images/action_tokens_attention.webp" alt="Decoded action trajectories and memory cross-attention on LIBERO-Mem."></a>
+            <figcaption><strong>Decodable and Retrievable Action Tokens on LIBERO-Mem.</strong> (a) Decoding each memory action token via \( \mathcal{D}_\psi \) closely reconstructs the robot's executed trajectory, verifying that the learned tokens preserve fine-grained motion history. (b) At \( t = 250 \), when moving the empty basket to the center, the Action Expert attends most strongly to the action token at \( t = 150 \) capturing the key action of dropping the cream cheese into the nearest basket, recalling completed sub-tasks to guide the current action.</figcaption></figure>
+          <figure><a href="static/images/supp_attention_routestick.webp"><img loading="lazy" src="static/images/supp_attention_routestick.webp" alt="Decoded action trajectories and memory cross-attention on the RoboMME RouteStick task."></a>
+            <figcaption><strong>Action Decoding and Memory Attention on RoboMME (RouteStick).</strong> (a) Decoding each action token via \( \mathcal{D}_\psi \) closely aligns with both the demonstrated (Demo) and executed action trajectories. (b) At \( t = 250 \), the Action Expert attends most strongly to the demonstration action token at \( t = 100 \) representing the motion around the stick, guiding the predicted action chunk to follow the same demonstrated arc.</figcaption></figure>
+        </div>
+      </article>
+    </div></div></section>
+    <section class="section" id="bibtex"><div class="container is-max-desktop">
+      <h2 class="title is-3">BibTeX</h2>
+      <!-- Add the citation here once the arXiv record is available. -->
+    </div></section>
+  </main>
+  <footer class="footer"><div class="reading">
+    This website is built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, adapted from the <a href="https://nerfies.github.io/">Nerfies project page</a>. The website template is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a>.
+  </div></footer>
+</body>
+</html>
