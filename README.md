@@ -4,6 +4,8 @@ Official project page for **SnapAct: Efficient Visual-Action Memory for Long-Hor
 
 **Project Page:** https://lexvvcy.github.io/SnapAct/
 
+![Overview of SnapAct](static/images/teaser.webp)
+
 SnapAct is an efficient Vision-Language-Action (VLA) memory framework that pairs visual anchors at each policy call with self-supervised action summary tokens, enabling lightweight, informative, and retrievable episodic memory for long-horizon robotic manipulation.
 
 ## Acknowledgement
