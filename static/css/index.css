@@ -25,6 +25,8 @@ a:hover { text-decoration: underline; }
 .logos img { height: 50px; width: auto; max-width: 45%; object-fit: contain; }
 .logos img + img { height: 45px; }
 .resources { gap: .5rem; }
+.resources .button { min-width: 6.6rem; padding-inline: .95em; }
+.resources .button .icon:first-child:not(:last-child) { margin-left: -.35em; margin-right: .2em; }
 .resources .icon img { width: 1em; height: 1em; filter: invert(1); }
 .resources a:hover { text-decoration: none; }
 
