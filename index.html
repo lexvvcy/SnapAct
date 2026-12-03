@@ -70,9 +70,9 @@
       <h2 class="title is-3">Experiment Results</h2>
       <article><h3 class="title is-4">Object State Tracking on LIBERO-Mem</h3>
         <p>Quantitative comparison of memory modules on LIBERO-Mem (success rate in %). SnapAct achieves the highest average success rate of <strong>44.0%</strong>, outperforming the strongest baseline FrameSamp by 5.5% and surpassing HAMLET across all four Repeat tasks, suggesting that action summary tokens count repeated manipulations more reliably than visual history alone.</p>
-        <div class="table-scroll" role="region" aria-label="LIBERO-Mem success rates, scroll horizontally for all tasks" tabindex="0">
-          <a class="paper-table" href="static/images/libero-mem-table.png" aria-label="Open full-size LIBERO-Mem results table"><img src="static/images/libero-mem-table.png" width="1965" height="376" alt=""></a>
-          <table class="is-sr-only" aria-label="LIBERO-Mem success rates in percent">
+        <div class="table-figure">
+          <a class="paper-table" href="static/images/libero-mem-table.png" aria-label="Open full-size LIBERO-Mem results table"><img src="static/images/libero-mem-table.png" width="1965" height="376" alt="LIBERO-Mem quantitative comparison table across SmolVLA, CAMP, HAMLET, FrameSamp, and SnapAct."></a>
+          <div class="is-sr-only"><table aria-label="LIBERO-Mem success rates in percent">
             <thead><tr><th scope="col" rowspan="2">Method</th><th colspan="2" scope="colgroup">Single</th><th colspan="4" scope="colgroup">Repeat</th><th colspan="2" scope="colgroup">Rearrange</th><th colspan="2" scope="colgroup">Occluded</th><th scope="col" rowspan="2">Avg.</th></tr>
             <tr><th scope="col">Bowl</th><th scope="col">Bottle</th><th scope="col">Bowl ×3</th><th scope="col">Bottle ×3</th><th scope="col">Bowl ×5</th><th scope="col">Bowl ×7</th><th scope="col">Swap</th><th scope="col">Rotate</th><th scope="col">Filled basket</th><th scope="col">Empty basket</th></tr></thead>
             <tbody>
@@ -82,14 +82,14 @@
               <tr><th scope="row">+ FrameSamp</th><td>51.7</td><td>13.3</td><td>75.0</td><td>13.3</td><td>23.3</td><td>33.3</td><td>0.0</td><td>1.7</td><td>86.7</td><td>86.7</td><td>38.5</td></tr>
               <tr><th scope="row">+ SnapAct</th><td>65.0</td><td>30.0</td><td>66.7</td><td>28.3</td><td>38.3</td><td>41.7</td><td>1.7</td><td>0.0</td><td>93.3</td><td>75.0</td><td>44.0</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </article>
       <article><h3 class="title is-4">General Embodied Memory on RoboMME</h3>
         <p>Quantitative comparison of memory modules across all sixteen tasks (T1–T16) on RoboMME (success rate in %). SnapAct achieves the highest average success rate of <strong>18.8%</strong>, compared to 5.5% for SmolVLA and 13.0% for FrameSamp. This 5.8% lead stems mainly from the Imitation tasks (35.5% vs. 16.0%), with the largest gap on RouteStick (T16), where SnapAct reaches <strong>64.0%</strong> while no baseline exceeds 20.0%, highlighting the effectiveness of visual-action token memory.</p>
-        <div class="table-scroll" role="region" aria-label="RoboMME success rates, scroll horizontally for all tasks" tabindex="0">
-          <a class="paper-table" href="static/images/robomme-table.png" aria-label="Open full-size RoboMME results table"><img src="static/images/robomme-table.png" width="1965" height="381" alt=""></a>
-          <table class="is-sr-only" aria-label="RoboMME success rates in percent">
+        <div class="table-figure">
+          <a class="paper-table" href="static/images/robomme-table.png" aria-label="Open full-size RoboMME results table"><img src="static/images/robomme-table.png" width="1965" height="381" alt="RoboMME quantitative comparison table across SmolVLA, CAMP, HAMLET, FrameSamp, and SnapAct on tasks T1 to T16."></a>
+          <div class="is-sr-only"><table aria-label="RoboMME success rates in percent">
             <thead><tr><th scope="col" rowspan="2">Method</th><th colspan="4" scope="colgroup">Counting</th><th colspan="4" scope="colgroup">Permanence</th><th colspan="4" scope="colgroup">Reference</th><th colspan="4" scope="colgroup">Imitation</th><th scope="col" rowspan="2">Avg.</th></tr>
             <tr><th scope="col">T1</th><th scope="col">T2</th><th scope="col">T3</th><th scope="col">T4</th><th scope="col">T5</th><th scope="col">T6</th><th scope="col">T7</th><th scope="col">T8</th><th scope="col">T9</th><th scope="col">T10</th><th scope="col">T11</th><th scope="col">T12</th><th scope="col">T13</th><th scope="col">T14</th><th scope="col">T15</th><th scope="col">T16</th></tr></thead>
             <tbody>
@@ -99,7 +99,7 @@
               <tr><th scope="row">+ FrameSamp</th><td>0.0</td><td>16.0</td><td>2.0</td><td>18.0</td><td>12.0</td><td>10.0</td><td>10.0</td><td>4.0</td><td>12.0</td><td>18.0</td><td>26.0</td><td>16.0</td><td>18.0</td><td>10.0</td><td>16.0</td><td>20.0</td><td>13.0</td></tr>
               <tr><th scope="row">+ SnapAct</th><td>4.0</td><td>4.0</td><td>0.0</td><td>20.0</td><td>14.0</td><td>16.0</td><td>10.0</td><td>2.0</td><td>8.0</td><td>14.0</td><td>44.0</td><td>22.0</td><td>32.0</td><td>38.0</td><td>8.0</td><td>64.0</td><td>18.8</td></tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </article>
       <article><h3 class="title is-4">Memory Efficiency</h3>
@@ -113,18 +113,18 @@
       <article><h3 class="title is-4">Imitating Demonstrated Motions</h3>
         <p>Qualitative rollout comparisons on RoboMME Imitation. In each panel, the demonstration is shown at the top, and the rollouts of the Base model (SmolVLA), FrameSamp, and SnapAct are shown below, where green indicates successful rollouts and red denotes failed ones.</p>
         <div class="gallery" aria-label="Imitation rollout examples">
-          <figure><a href="static/images/imitation.webp"><img src="static/images/imitation.webp" loading="lazy" alt="Qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
+          <figure><a href="static/images/imitation.webp"><img src="static/images/imitation.webp" width="2000" height="830" decoding="async" alt="Qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
             <figcaption><strong>InsertPeg and RouteStick.</strong> On (a) InsertPeg, the Base model and FrameSamp grasp the peg by the wrong end, whereas SnapAct grasps the same end as the demonstration and completes the insertion. On (b) RouteStick, both baselines take the wrong path around the sticks, whereas SnapAct captures information from both demonstrated and executed actions via action tokens to follow the demonstrated trajectory.</figcaption></figure>
-          <figure><a href="static/images/supp_imitation.webp"><img src="static/images/supp_imitation.webp" loading="lazy" alt="Additional qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
+          <figure><a href="static/images/supp_imitation.webp"><img src="static/images/supp_imitation.webp" width="2000" height="830" decoding="async" alt="Additional qualitative comparison on InsertPeg and RouteStick rollouts across the Base model, FrameSamp, and SnapAct."></a>
             <figcaption><strong>Additional Rollouts on InsertPeg and RouteStick.</strong> On (a) InsertPeg, the Base model grasps the wrong peg and FrameSamp fails to complete the insertion; on (b) RouteStick, both baselines deviate from the demonstrated path. In contrast, SnapAct follows the demonstrated trajectory and completes both tasks, highlighting the effectiveness of its action-native memory in preserving demonstrated actions.</figcaption></figure>
         </div>
       </article>
       <article><h3 class="title is-4">Decoding and Retrieving Action Tokens</h3>
         <p>Visualization of action token decodability and memory cross-attention in SnapAct. Decoding each action token via \( \mathcal{D}_\psi \) reconstructs the executed or demonstrated trajectory, while attention maps show how the Action Expert retrieves specific past moments from memory.</p>
         <div class="gallery" aria-label="Action decoding and attention examples">
-          <figure><a href="static/images/action_tokens_attention.webp"><img loading="lazy" src="static/images/action_tokens_attention.webp" alt="Decoded action trajectories and memory cross-attention on LIBERO-Mem."></a>
+          <figure><a href="static/images/action_tokens_attention.webp"><img src="static/images/action_tokens_attention.webp" width="2000" height="1039" decoding="async" alt="Decoded action trajectories and memory cross-attention on LIBERO-Mem."></a>
             <figcaption><strong>Decodable and Retrievable Action Tokens on LIBERO-Mem.</strong> (a) Decoding each memory action token via \( \mathcal{D}_\psi \) closely reconstructs the robot's executed trajectory, verifying that the learned tokens preserve fine-grained motion history. (b) At \( t = 250 \), when moving the empty basket to the center, the Action Expert attends most strongly to the action token at \( t = 150 \) capturing the key action of dropping the cream cheese into the nearest basket, recalling completed sub-tasks to guide the current action.</figcaption></figure>
-          <figure><a href="static/images/supp_attention_routestick.webp"><img loading="lazy" src="static/images/supp_attention_routestick.webp" alt="Decoded action trajectories and memory cross-attention on the RoboMME RouteStick task."></a>
+          <figure><a href="static/images/supp_attention_routestick.webp"><img src="static/images/supp_attention_routestick.webp" width="2000" height="1039" decoding="async" alt="Decoded action trajectories and memory cross-attention on the RoboMME RouteStick task."></a>
             <figcaption><strong>Action Decoding and Memory Attention on RoboMME (RouteStick).</strong> (a) Decoding each action token via \( \mathcal{D}_\psi \) closely aligns with both the demonstrated (Demo) and executed action trajectories. (b) At \( t = 250 \), the Action Expert attends most strongly to the demonstration action token at \( t = 100 \) representing the motion around the stick, guiding the predicted action chunk to follow the same demonstrated arc.</figcaption></figure>
         </div>
       </article>

@@ -43,17 +43,27 @@ article > p { margin-bottom: .5rem; }
 .result-figure { display: flex; flex-direction: column; }
 .result-figure figcaption { order: -1; margin-bottom: .5rem; }
 
-.table-scroll { position: relative; overflow-x: auto; }
-.paper-table { display: block; min-width: 44rem; cursor: zoom-in; }
+.table-figure { position: relative; }
+.table-figure .is-sr-only { top: 0; left: 0; }
+.paper-table { display: block; cursor: zoom-in; }
 .paper-table img { display: block; width: 100%; height: auto; }
 
-.gallery figure[hidden] { display: none; }
-.gallery figure { margin-top: 1rem; }
+.gallery-viewport { overflow: hidden; margin-top: 1rem; touch-action: pan-y; }
+.gallery-track { display: flex; will-change: transform; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.gallery-track.is-instant { transition: none; }
+.gallery-track > figure { flex: 0 0 100%; min-width: 100%; margin: 0; }
 .gallery figcaption { margin-top: .5rem; }
 .gallery-controls { display: flex; justify-content: center; align-items: center; gap: .7rem; margin-top: .75rem; }
-.gallery-controls button { width: 2.5rem; height: 2.5rem; background: white; border: 1px solid #dbdbdb; border-radius: 50%; color: #363636; font-size: 1.25rem; cursor: pointer; }
-.gallery-controls button:hover { background: #f5f5f5; }
-.gallery-controls output { font-size: .9rem; }
+.gallery-controls button.gallery-arrow { width: 2.5rem; height: 2.5rem; background: white; border: 1px solid #dbdbdb; border-radius: 50%; color: #363636; font-size: 1.25rem; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.gallery-controls button.gallery-arrow:hover { background: #f5f5f5; border-color: #b5b5b5; }
+.gallery-dots { display: inline-flex; align-items: center; gap: .45rem; }
+.gallery-dot { width: .55rem; height: .55rem; padding: 0; border: 0; border-radius: 999px; background: #cfcfcf; cursor: pointer; transition: width .25s ease, background-color .25s ease; }
+.gallery-dot:hover { background: #999; }
+.gallery-dot[aria-current="true"] { width: 1.4rem; background: var(--link-accent); }
+.gallery-controls output { font-size: .85rem; color: #7a7a7a; min-width: 2.4rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track { transition: none; }
+}
 #bibtex .title { text-align: left; }
 .reading { max-width: 48rem; margin: auto; }
 
