@@ -1,5 +1,5 @@
 :root {
-  --link-accent: #245a87;
+  --link-accent: #363636;
 }
 
 body {
@@ -11,7 +11,7 @@ body {
 .publication-title, .publication-authors, .teaser { font-family: "Google Sans", sans-serif; }
 .authors, .publication-authors a { color: #363636; }
 a:hover { text-decoration: underline; }
-:focus-visible { outline: 3px solid var(--link-accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--link-accent); outline-offset: 2px; }
 
 .wordmark { display: inline-flex; align-items: center; gap: .2rem; }
 .wordmark img { width: 65px; height: 65px; }
